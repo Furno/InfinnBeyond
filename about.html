@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diamond Gallery Section</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="about-page">
+<nav class="navbar">
+  <a href="about.html" class="nav-link left-link">About Us</a>
+  <a href="index.html" class="nav-title">INFINITY AND BEYOND</a>
+  <a href="gallery.html" class="nav-link right-link">Gallery</a>
+    </nav>
+<section class="artists">
+  <div class="portrait">
+    <img src="images/566604323_1256909889767055_1547653516629860133_n.png" alt="Gallery Image 1">
+    <p><strong>Kri:</strong> <br> My work drifts through galaxies of color and emotion, canvassing the stardusts of creativity and pieces. With each piece I make is a small universe, where light, space, and feeling collide in infinite motion...!</p>
+  </div>
+  <div class="portrait">
+    <img src="images/97766d71-da05-47a4-8f19-8336564b81e2.jpg" alt="Gallery Image 2">
+    <p><strong>RAE:</strong> <br> I am an avid dreamer, weaving my thoughts and imagination through pen and paper. Each word a tiny rocket, shooting for the stars and sketching galaxies along the way!</p>
+  </div>
+  <div class="portrait">
+    <img src="images/aeaeaeaea.png" alt="Gallery Image 3">
+    <p><strong>Furno:</strong> <br> Like how everything began with a single explosion, the heart of creation begins with just a single brush stroke. Each of my works is a world waiting to be experienced. </p>
+  </div>
+  <div class="portrait">
+    <img src="images/574557182_727000080443389_8069817425214504982_n.png" alt="Gallery Image 4">
+    <p><strong>Shaun:</strong> <br> An aspiring storyteller in the specialized field of multimedia arts with the personal drive to create anything through whatever means available. In every single blank canvas is the untapped potential of a brand-new universe awaiting its very genesis.</p>
+  </div>
+</section>
+<section class="about-title">
+  <h1>Meet Our Artists</h1>
+</section>
+
+<script>
+  // Fade in on page load
+  document.body.classList.add('fade-enter');
+  window.addEventListener('load', () => {
+    document.body.classList.add('fade-enter-active');
+    document.body.classList.remove('fade-enter');
+  });
+
+  // Fade out on link click
+  const links = document.querySelectorAll('a');
+  links.forEach(link => {
+    link.addEventListener('click', e => {
+      const href = link.getAttribute('href');
+      // Only apply fade on internal links
+      if (href && !href.startsWith('#') && !href.startsWith('http')) {
+        e.preventDefault();
+        document.body.classList.add('fade-exit-active');
+        setTimeout(() => {
+          window.location.href = href;
+        }, 500); // matches the CSS transition duration
+      }
+    });
+  });
+</script>
+</body>
+</html>

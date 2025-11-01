@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smooth Background Slideshow</title>
+
+  <link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+</head>
+<body class="home-page">
+    <nav class="navbar">
+  <a href="about.html" class="nav-link left-link">About Us</a>
+  <a href="index.html" class="nav-title">INFINITY AND BEYOND</a>
+  <a href="gallery.html" class="nav-link right-link">Gallery</a>
+    </nav>
+
+  <div class="slideshow">
+    <div class="slide"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+  </div>
+  
+  <img src="images/homepagespacegirl.gif" alt="Animated overlay" class="overlay-gif">
+
+<p class="bottom-text">
+Explore the infinite cosmos of artistic creation
+</p>
+<script>
+  // Fade in on page load
+  document.body.classList.add('fade-enter');
+  window.addEventListener('load', () => {
+    document.body.classList.add('fade-enter-active');
+    document.body.classList.remove('fade-enter');
+  });
+
+  // Fade out on link click
+  const links = document.querySelectorAll('a');
+  links.forEach(link => {
+    link.addEventListener('click', e => {
+      const href = link.getAttribute('href');
+      // Only apply fade on internal links
+      if (href && !href.startsWith('#') && !href.startsWith('http')) {
+        e.preventDefault();
+        document.body.classList.add('fade-exit-active');
+        setTimeout(() => {
+          window.location.href = href;
+        }, 500); // matches the CSS transition duration
+      }
+    });
+  });
+</script>
+</body>
+</html>

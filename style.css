@@ -1,0 +1,568 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  background-color: #000; /* 🖤 keeps background black at all times */
+}
+
+body.gallery-page {
+  background-image: url('images/space background.png');
+  background-size: cover;
+  background-position: center;
+}
+
+body.about-page {
+  background-image: url('images/urimblur.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Optional overlay to make text and diamonds pop */
+body.about-page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.4);
+  z-index: -1;
+}
+
+.outfit-body {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.outfit-body {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: bold;
+}
+
+    @font-face {
+    font-family: 'FutureMillennium';
+    font-style: normal;
+    font-weight: normal;
+    src: url(fonts/futuremillennium/FutureMillennium.woff) format(woff);
+    }
+    
+
+    @font-face {
+    font-family: 'FutureMillennium Italic';
+    font-style: normal;
+    font-weight: normal;
+    src: url(fonts/futuremillennium/FutureMillennium-Italic.woff) format(woff);
+    }
+    
+
+    @font-face {
+    font-family: 'FutureMillennium Black';
+    font-style: normal;
+    font-weight: normal;
+    src: url(fonts/futuremillennium/FutureMillennium-Black.woff) format(woff);
+    }
+
+     @font-face {
+    font-family: 'Outfit Regular';
+    font-style: normal;
+    font-weight: normal;
+    src: url(fonts/outfit/OutfitRegular.woff) format('woff');
+    }
+    
+
+    @font-face {
+    font-family: 'Outfit Thin';
+    font-style: normal;
+    font-weight: normal;
+    src: url(fonts/outfit/OutfitVariableFont_wght1.woff) format('woff');
+    }
+    
+
+    @font-face {
+    font-family: 'Outfit ExtraLight';
+    font-style: normal;
+    font-weight: normal;
+    src: url(fonts/outfit/OutfitExtraLight.woff) format('woff');
+    }
+    
+
+    @font-face {
+    font-family: 'Outfit Light';
+    font-style: normal;
+    font-weight: normal;
+    src: url(fonts/outfit/OutfitLight1.woff) format('woff');
+    }
+    
+
+    @font-face {
+    font-family: 'Outfit Medium';
+    font-style: normal;
+    font-weight: normal;
+    src: url(fonts/outfit/OutfitMedium.woff) format('woff');
+    }
+    
+
+    @font-face {
+    font-family: 'Outfit SemiBold';
+    font-style: normal;
+    font-weight: normal;
+    src: url(fonts/outfit/OutfitSemiBold.woff) format('woff');
+    }
+    
+
+    @font-face {
+    font-family: 'Outfit Bold';
+    font-style: normal;
+    font-weight: normal;
+    src: url(fonts/outfit/OutfitBold.woff) format('woff');
+    }
+    
+
+    @font-face {
+    font-family: 'Outfit ExtraBold';
+    font-style: normal;
+    font-weight: normal;
+    src: url(fonts/outfit/OutfitExtraBold.woff) format('woff');
+    }
+    
+
+    @font-face {
+    font-family: 'Outfit Black';
+    font-style: normal;
+    font-weight: normal;
+    src: url(fonts/outfit/OutfitBlack.woff) format('woff');
+    }
+
+.slideshow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000; /* in case images are still fading in/out */
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: fade 9s infinite ease-in-out;
+}
+
+/* Replace these with your own images */
+.slide:nth-child(1) {
+  background-image: url(images/rawrrr.png);
+  animation-delay: 0s;
+}
+.slide:nth-child(2) {
+  background-image: url(images/Illustration97.png);
+  animation-delay: 3s;
+}
+.slide:nth-child(3) {
+  background-image: url(images/GzYq8mea4AIDjFL.jpg);
+  animation-delay: 6s;
+}
+
+@keyframes fade {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  30% { opacity: 1; }
+  40% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.overlay-gif {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  width: 100vw;       /* fills the full width of the viewport */
+  height: 100vh;      /* fills the full height */
+  object-fit: cover;  /* ensures it covers screen while preserving aspect ratio */
+  z-index: 10;        /* stays above background */
+  pointer-events: none;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* center all items */
+  padding: 0 0;            /* we’ll control spacing individually */
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  z-index: 20;
+  box-sizing: border-box;
+}
+
+/* Centered title */
+.nav-title {
+  color: white;
+  text-decoration: none;
+  font-size: 2rem;  /* larger */
+  font-weight: 600;
+  margin: 0 40px;   /* space around title */
+  font-family: "FutureMillennium";
+}
+
+/* Text links */
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-size: 1.25rem;  /* larger */
+  font-weight: 500;
+  transition: color 0.3s ease;
+  font-family: "Outfit ExtraLight";
+}
+
+/* Move left and right buttons closer to center */
+.nav-link.left-link {
+  margin-right: 20px; /* closer to title */
+}
+
+.nav-link.right-link {
+  margin-left: 20px;  /* closer to title */
+}
+
+.nav-link:hover {
+  color: #ffcc00;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 20px;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .nav-title {
+    margin: 10px 0;
+  }
+
+  .nav-link {
+    margin: 5px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-title {
+    font-size: 1.2rem;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+  }
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  z-index: 20;
+  overflow: visible; /* allows pseudo-element to show outside */
+  position: relative;
+}
+
+.navbar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px; /* thickness of glow */
+  background: linear-gradient(90deg, #fffdf5, #fffbf5, #fffef9);
+  filter: blur(8px); /* creates soft glow */
+  opacity: 0.8;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.bottom-text {
+  position: fixed;       
+  bottom: 20px;         
+  left: 50px;           /* default for all pages */
+  color: white;          
+  font-size: 3rem;       
+  text-align: left;      
+  line-height: 1.5;      
+  max-width: 300px;      
+  z-index: 30;           
+  font-family: "Outfit ExtraLight";
+  font-style: bold;
+}
+
+.gallery-page .left-text {
+  flex: 0 0 400px;        /* fixed width for text */
+  margin-top: 180px;
+  margin-left: clamp(40px, 20vw, 600px); /* min 40px, max 600px, scales in between */
+}
+
+.gallery-page .content-container {
+  display: flex;
+  align-items: flex-start;       /* top-align text and diamonds */
+  justify-content: flex-start;   /* align horizontally at start */
+  gap: 20vw;                      /* space between paragraph and diamonds */
+  padding: 40px;
+  flex-wrap: nowrap;             /* keep them on same line */
+  overflow-x: hidden;
+  padding-bottom: 200px;
+}
+
+
+
+.gallery-page .left-text p {
+  font-size: 1.35rem;
+  line-height: 1.6;
+  color: #fff;
+  font-family:"Outfit ExtraLight";
+}
+
+.gallery-page .left-text .gallery-header {
+  font-size: 2rem;           /* adjust size */
+  color: #fff;               /* white text */
+  font-family: "FutureMillennium", sans-serif;
+  margin-bottom: 20px;       /* spacing below header */
+  position: relative;
+  left: -20px;               /* shift slightly to the left */
+}
+
+
+
+
+.wrapper {
+  position: relative;
+  flex-grow: 1;
+  margin-left: 0;     /* let flex gap handle spacing */
+  margin-top: 50px;
+  max-width: 400px;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  grid-auto-rows: auto;
+  row-gap: 6vmin;
+  column-gap: 2vmin;
+  justify-items: center;
+  align-items: center;
+  justify-content: end;   /* right-align diamonds inside wrapper */
+}
+
+
+.wrapper img {
+  z-index: 1;
+  width: 225px;           /* fixed width */
+  height: 225px;          /* force square */
+  object-fit: cover;      /* make image fill square without distortion */
+  margin-bottom: -140px;  /* vertical overlap */
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  transition: all 0.25s ease;
+}
+
+
+/* Hover effect for diamonds */
+.wrapper img:hover {
+  transform: scale(1.05) translateX(calc(-50% - 10px)); /* scale up slightly */
+  transition: transform 0.25s ease;                     /* smooth animation */
+  z-index: 2;                                           /* bring hovered diamond above others */
+}
+
+
+/* Stagger every second row based on image width */
+.wrapper img:nth-child(4n+3),
+.wrapper img:nth-child(4n+4) {
+  transform: translateX(calc(-50% - 15px)); /* tweak offset if needed */
+}
+
+/* Odd rows (default) */
+.wrapper img:nth-child(4n+1),
+.wrapper img:nth-child(4n+2) {
+  transition: transform 0.25s ease;
+}
+
+.wrapper img:nth-child(4n+1):hover,
+.wrapper img:nth-child(4n+2):hover {
+  transform: scale(1.05); /* hover scale without horizontal shift */
+  z-index: 2;
+}
+
+/* Even rows (staggered) */
+.wrapper img:nth-child(4n+3),
+.wrapper img:nth-child(4n+4) {
+  transform: translateX(calc(-50% - 15px)); /* stagger */
+  transition: transform 0.25s ease;
+}
+
+.wrapper img:nth-child(4n+3):hover,
+.wrapper img:nth-child(4n+4):hover {
+  transform: translateX(calc(-50% - 15px)) scale(1.05); /* keep stagger + scale */
+  z-index: 2;
+}
+
+/* Full-screen modal */
+.modal {
+  display: none;            /* hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+}
+
+.modal img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  box-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+.modal .close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 3rem;
+  color: rgb(255, 255, 255);
+  text-decoration: none;
+  font-weight: bold;
+  z-index: 60;
+}
+
+.artists {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  padding: 50px 20px;
+}
+
+.portrait {
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 20px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 250px; /* fixed width for uniform boxes */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.portrait img {
+  width: 180px;
+  height: 180px;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.portrait p {
+  color: #fff;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  margin: 0;
+  font-family: "Outfit ExtraLight";
+}
+
+.artist-name {
+  margin-top: 15px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-align: center;
+  color: #fff;
+}
+
+/* Hover effect */
+.portrait:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Optional caption under diamond */
+.portrait p {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.about-title {
+  text-align: center;
+  margin: 50px 0 80px; /* space above and below */
+}
+
+.about-title h1 {
+  font-size: 6rem; /* large title */
+  color: #fff; /* or any color that pops on your background */
+  text-transform: uppercase; /* optional */
+  letter-spacing: 2px;
+  font-family: "FutureMillennium"
+}
+
+.fade-enter {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.fade-enter-active {
+  opacity: 1;
+}
+
+.fade-exit {
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.fade-exit-active {
+  opacity: 0;
+}
+
+/* Make body invisible initially */
+body {
+  opacity: 0;
+  transition: opacity 1s ease-in-out; /* 1s fade duration for visibility */
+}
+
+/* Fade-in class applied on load */
+body.fade-in {
+  opacity: 1;
+}
+
+/* Fade-out class for leaving page */
+body.fade-out {
+  opacity: 0;
+}
